@@ -1,0 +1,93 @@
+# ==========================================
+# APPLICATION
+# ==========================================
+spring:
+  application:
+    name: DelivPro
+
+server:
+  port: 8080
+
+  # ==========================================
+  # DATABASE
+  # ==========================================
+  datasource:
+    url: jdbc:postgresql://localhost:5432/DelivPro_DB
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  # ==========================================
+  # JPA / HIBERNATE
+  # ==========================================
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  # ==========================================
+  # FILE UPLOAD
+  # ==========================================
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+# ==========================================
+# JWT
+# ==========================================
+delivpro:
+  jwt:
+    secret: YOUR_JWT_SECRET_KEY_MINIMUM_32_CHARACTERS_LONG
+    expiration-ms: 86400000
+
+  # ==========================================
+  # FIREBASE
+  # ==========================================
+  firebase:
+    credentials-path: classpath:firebase-service-account.json
+
+  # ==========================================
+  # FCM
+  # ==========================================
+  fcm:
+    enabled: true
+
+  # ==========================================
+  # UPI
+  # ==========================================
+  upi:
+    currency: INR
+
+  # ==========================================
+  # ORDER
+  # ==========================================
+  order:
+    cancellation-window-seconds: 100
+
+# ==========================================
+# ACTUATOR
+# ==========================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+# ==========================================
+# LOGGING
+# ==========================================
+logging:
+  level:
+    com.delivpro: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: INFO
