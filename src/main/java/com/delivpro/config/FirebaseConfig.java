@@ -1,4 +1,3 @@
-// config/FirebaseConfig.java
 package com.delivpro.config;
 
 import com.google.auth.oauth2.GoogleCredentials;
@@ -16,8 +15,17 @@ public class FirebaseConfig {
     @Value("${delivpro.firebase.credentials-path}")
     private Resource credentialsResource;
 
+    // Feature flag (default: false)
+    @Value("${delivpro.firebase.enabled:false}")
+    private boolean firebaseEnabled;
+
     @PostConstruct
     public void initFirebase() throws IOException {
+
+        if (!firebaseEnabled) {
+            return;
+        }
+
         if (FirebaseApp.getApps().isEmpty()) {
             FirebaseOptions options = FirebaseOptions.builder()
                     .setCredentials(GoogleCredentials.fromStream(
